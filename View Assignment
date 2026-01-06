@@ -1,0 +1,37 @@
+Create a view for a table and display result
+
+show databases;
+use Education_System;
+show tables;
+
+CREATE TABLE Employee (
+    emp_id INT,
+    emp_name VARCHAR(50),
+    department VARCHAR(30),
+    salary INT
+);
+
+INSERT INTO Employee (emp_id,emp_name,department,salary) VALUES (1, 'Anitha', 'IT', 50000);
+INSERT INTO Employee (emp_id,emp_name,department,salary) VALUES (2, 'Ravi', 'HR', 30000);
+INSERT INTO Employee (emp_id,emp_name,department,salary) VALUES (3, 'Kumar', 'IT', 60000);
+INSERT INTO Employee (emp_id,emp_name,department,salary) VALUES (4, 'Divya', 'Finance', 45000);
+
+SELECT * FROM Employee;
+
+CREATE VIEW IT_Employees AS
+SELECT emp_id, emp_name, salary
+FROM Employee
+WHERE department = 'IT';
+
+SELECT * FROM IT_Employees;
+
+OUTPUT:
+emp_id emp_name department salary
+1     	Anitha	  IT	      50000
+2       Ravi	    HR	      30000
+3	      Kumar   	IT	      60000
+4     	Divya  	Finance  	 45000
+
+emp_id emp_name  salary
+1	     Anitha   	50000
+3	     Kumar	    60000
